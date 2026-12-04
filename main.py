@@ -37,7 +37,13 @@ def 정제(행들, 설정):
             continue
 
         try:
-            값 = int(원값)
+            정제값 = 원값.strip()
+            if 설정["단위"] == "분" and 정제값.endswith("분"):
+                값 = int(정제값[:-1].strip())
+            elif 설정["단위"] == "분" and 정제값.endswith("시간"):
+                값 = int(float(정제값[:-2].strip()) * 60)
+            else:
+                값 = int(원값)
         except ValueError:
             버림["숫자가 아님"] += 1
             continue
