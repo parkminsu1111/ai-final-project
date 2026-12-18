@@ -13,6 +13,13 @@ import csv
 
 import config
 
+"""feat 기능 추가 코드"""
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+
+plt.rcParams["font.family"] = "Malgun Gothic"
+plt.rcParams["axes.unicode_minus"] = False
 
 def 읽기(경로):
     """CSV 파일을 읽어 사전 목록으로 돌려준다."""
@@ -83,6 +90,18 @@ def 표_찍기(제목, 표, 단위):
     for 분류 in sorted(표, key=lambda k: -표[k]):
         print("  %-12s %10s %s" % (분류, format(표[분류], ","), 단위))
 
+"""feat 기능 추가 코드"""
+
+def 그래프(합계, 경로="결과.png"):                           
+    """분류별 합계를 막대그래프 이미지로 저장한다."""
+    plt.figure()
+    plt.bar(list(합계.keys()), list(합계.values()))
+    plt.title("종목별 운동 시간 합계")
+    plt.xlabel("운동 종목")
+    plt.ylabel("운동 시간(분)")
+    plt.savefig(경로, dpi=150, bbox_inches="tight")
+    plt.close()
+
 
 def 분석하고_출력하기(남김, 설정):
     """분류별 합계 · 건수 · 최댓값과 전체 평균을 화면에 찍는다."""
@@ -111,6 +130,9 @@ def 분석하고_출력하기(남김, 설정):
     else:
         print("전체 평균: 분석할 행이 없습니다")
 
+    """feat 기능 추가 코드"""
+    그래프(합계)
+    print("막대그래프 저장 완료: 결과.png")
 
 def main():
     설정 = config.설정()
